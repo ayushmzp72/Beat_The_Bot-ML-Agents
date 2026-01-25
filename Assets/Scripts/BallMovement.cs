@@ -18,6 +18,7 @@ public class BallMovement : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f) return;
         lastFrameVelocity = rb.velocity;
     }
 
