@@ -11,7 +11,7 @@ public class PongAgent : Agent
     public Transform opponent;      // other paddle
     public float moveSpeed = 8f;
     public bool isRightSide;        // tick true for right paddle
-
+    int c = 0;
     private Vector2 startPos;
 
     public override void Initialize()
@@ -57,7 +57,19 @@ public class PongAgent : Agent
         // Small time penalty to encourage finishing rallies (scoring) sooner
         AddReward(-0.0002f);
     }
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.collider.CompareTag("Ball"))
+        {
+            AddReward(1f);
+            if (c == 0)
+            {
+                Debug.Log("Ht");
+                c = 1;
+            }
 
+        }
+    }
     public override void Heuristic(in ActionBuffers actionsOut)
     {
         // Optional: manual control for testing
