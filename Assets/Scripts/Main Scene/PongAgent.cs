@@ -11,7 +11,9 @@ public class PongAgent : Agent
     public Transform opponent;      // other paddle
     public float moveSpeed = 8f;
     public bool isRightSide;        // tick true for right paddle
-    int c = 0;
+    public float lastShotAngleScore = 0f;  // test 1 start
+    public float lastShotSpeedScore = 0f;
+    public bool validShot = false;         // test 1 end  
     private Vector2 startPos;
 
     public override void Initialize()
@@ -20,11 +22,18 @@ public class PongAgent : Agent
         startPos = rb.position;
     }
 
+    // public override void OnEpisodeBegin()                            |for test 1 commented out
+    // {
+    //     // reset paddle; ball reset is handled by GameManager
+    //     rb.velocity = Vector2.zero;
+    //     // rb.position = startPos;
+    // }
     public override void OnEpisodeBegin()
     {
-        // reset paddle; ball reset is handled by GameManager
         rb.velocity = Vector2.zero;
-        rb.position = startPos;
+        lastShotAngleScore = 0f;
+        lastShotSpeedScore = 0f;
+        validShot = false;
     }
 
     public override void CollectObservations(VectorSensor sensor)
@@ -57,19 +66,41 @@ public class PongAgent : Agent
         // Small time penalty to encourage finishing rallies (scoring) sooner
         AddReward(-0.0002f);
     }
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (collision.collider.CompareTag("Ball"))
-        {
-            AddReward(1f);
-            if (c == 0)
-            {
-                Debug.Log("Ht");
-                c = 1;
-            }
 
-        }
+
+    // void OnCollisionEnter2D(Collision2D collision)           //|
+    // {
+    //     if (collision.gameObject.CompareTag("Ball"))
+    //     {                                                    //| for test1 commented out
+    //         AddReward(0.02f);
+    //     }
+    // }                                                        //|
+
+    // // test1begin
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (!collision.gameObject.CompareTag("Ball"))
+            return;
+
+        // Small reward for hitting the ball
+        AddReward(0.02f);
+
+        // Angle + speed quality (stored, not rewarded yet)
+        Rigidbody2D ballRb = collision.gameObject.GetComponent<Rigidbody2D>();
+        Vector2 v = ballRb.velocity.normalized;
+
+        // How horizontal the shot is
+        float angleQuality = Mathf.Abs(v.x);
+
+        // How fast the ball is (proxy for time to opponent)
+        float speedQuality = Mathf.Clamp01(ballRb.velocity.magnitude / 10f);
+
+        lastShotAngleScore = angleQuality;
+        lastShotSpeedScore = speedQuality;
+        validShot = true;
     }
+    //  test1 end
+
     public override void Heuristic(in ActionBuffers actionsOut)
     {
         // Optional: manual control for testing
@@ -87,3 +118,6 @@ public class PongAgent : Agent
         }
     }
 }
+
+
+// setting 1. one player(goal endless difficult level ball speed) two player(goal endless ball speed) 2 
