@@ -168,11 +168,7 @@ public class GameManager : MonoBehaviour
     //     float yOffset = Random.Range(-maxSpawnYOffset, maxSpawnYOffset);
     //     pos.y += yOffset;
 
-    //     currentBall = Instantiate(
-    //         ballPrefab,
-    //         pos,
-    //         Quaternion.identity
-    //     );
+    //     currentBall = Instantiate(ballPrefab, pos, Quaternion.identity);
 
     //     // leftAgent.ballRb = currentBall;
     //     // rightAgent.ballRb = currentBall;
@@ -206,22 +202,48 @@ public class GameManager : MonoBehaviour
     //     rb.velocity = randomizedDir.normalized * speed;
 
     // }
+
+    // void SpawnBall(Vector2 baseDirection)
+    // {
+    //     currentBall = Instantiate(ballPrefab, spawnPoint.position, Quaternion.identity);
+
+    //     Rigidbody2D rb = currentBall.GetComponent<Rigidbody2D>();
+
+    //     float speed = GameSettings.Instance != null
+    //         ? GameSettings.Instance.ballSpeed
+    //         : 8f;
+
+    //     Vector2 dir = baseDirection.normalized;
+    //     rb.velocity = dir * speed;
+
+    //     // Debug.Log("Ball spawned with speed: " + speed);
+    // }
+
     void SpawnBall(Vector2 baseDirection)
     {
-        currentBall = Instantiate(ballPrefab, spawnPoint.position, Quaternion.identity);
+        Vector3 pos = spawnPoint.position;
+        pos.y += Random.Range(-maxSpawnYOffset, maxSpawnYOffset);
 
-        Rigidbody2D rb = currentBall.GetComponent<Rigidbody2D>();
+        currentBall = Instantiate(ballPrefab, pos, Quaternion.identity);
 
-        float speed = GameSettings.Instance != null
-            ? GameSettings.Instance.ballSpeed
-            : 8f;
+        if (leftAgent != null && leftAgent.enabled)
+            leftAgent.ballRb = currentBall;
 
-        Vector2 dir = baseDirection.normalized;
-        rb.velocity = dir * speed;
+        if (rightAgent != null && rightAgent.enabled)
+            rightAgent.ballRb = currentBall;
 
-        // Debug.Log("Ball spawned with speed: " + speed);
+
+        float speed = Mathf.Clamp(
+            GameSettings.Instance != null ? GameSettings.Instance.ballSpeed : 8f,
+            6f,
+            12f
+        );
+
+        float angle = Random.Range(-maxLaunchAngle, maxLaunchAngle);
+        Vector2 dir = Quaternion.Euler(0, 0, angle) * baseDirection.normalized;
+
+        currentBall.velocity = dir * speed;
     }
-
 
     void UpdateUI()
     {

@@ -38,9 +38,20 @@ public class PongAgent : Agent
 
     public override void CollectObservations(VectorSensor sensor)
     {
-        // Ball position and velocity: where is the ball, how is it moving?
-        sensor.AddObservation(ballRb.position);   // 2 floats
-        sensor.AddObservation(ballRb.velocity);   // 2 floats
+        // // Ball position and velocity: where is the ball, how is it moving?
+        // sensor.AddObservation(ballRb.position);   // 2 floats
+        // sensor.AddObservation(ballRb.velocity);   // 2 floats
+        if (ballRb == null)
+        {
+            // Ball missing → neutral observations
+            sensor.AddObservation(Vector2.zero); // ball position
+            sensor.AddObservation(Vector2.zero); // ball velocity
+        }
+        else
+        {
+            sensor.AddObservation(ballRb.position);
+            sensor.AddObservation(ballRb.velocity);
+        }
 
         // This paddle: where am I and how fast am I moving vertically?
         sensor.AddObservation(rb.position.y);     // 1 float

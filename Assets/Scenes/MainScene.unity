@@ -856,7 +856,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8cd2bf6aa38128846896c85b9763dc75, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isRightGoal: 0
+  isRightGoal: 1
   gameManager: {fileID: 1330896509}
 --- !u!61 &348176369
 BoxCollider2D:
@@ -2186,7 +2186,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8cd2bf6aa38128846896c85b9763dc75, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isRightGoal: 1
+  isRightGoal: 0
   gameManager: {fileID: 1330896509}
 --- !u!61 &709177655
 BoxCollider2D:
@@ -3027,7 +3027,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1330896508}
   - component: {fileID: 1330896509}
-  - component: {fileID: 1330896511}
   m_Layer: 5
   m_Name: GameManager
   m_TagString: Untagged
@@ -3076,18 +3075,6 @@ MonoBehaviour:
   Left_score: 0
   leftAgent: {fileID: 699891949}
   rightAgent: {fileID: 4306807848427564289}
---- !u!114 &1330896511
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1330896507}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4f7032efcac535f43b168a8e096615ca, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &1479132351
 PrefabInstance:
   m_ObjectHideFlags: 0
